@@ -1,0 +1,28 @@
+name: V4 Kingsley release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v4-release.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/download_ogf.py
+      - run: python scripts/kingsley_preview.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run dist -- --publish never
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v0.4.1-preview-$env:GITHUB_RUN_NUMBER" (Get-ChildItem dist/*.exe).FullName --target main --prerelease --title "Kingsley terrain V4 preview" --notes "Experimental local Kingsley terrain with mapped roads and elevation anchors; not a full Riverina DEM."

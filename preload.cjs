@@ -1,0 +1,1 @@
+const {contextBridge}=require('electron');contextBridge.exposeInMainWorld('riverina',{tiles:['S38E136','S38E137','S38E138','S38E139','S39E136','S39E137','S39E138','S39E139','S40E136','S40E137','S40E138']});

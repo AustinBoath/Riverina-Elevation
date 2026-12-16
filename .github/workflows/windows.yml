@@ -1,0 +1,32 @@
+name: Windows portable preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/windows.yml'
+      - 'index.html'
+      - 'main.cjs'
+      - 'package.json'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run dist -- --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Riverina-Windows-Portable
+          path: dist/*.exe
+      - name: Publish preview
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v0.4.0-preview-$env:GITHUB_RUN_NUMBER"
+          gh release create $tag (Get-ChildItem dist/*.exe).FullName --prerelease --title "Riverina portable preview $env:GITHUB_RUN_NUMBER" --notes "Viewer only. Import HGT tiles separately."

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/v4-release.yml']
+    paths: ['.github/workflows/v4-release.yml', 'scripts/kingsley_preview.py', 'scripts/download_ogf.py']
 permissions:
   contents: write
 jobs:

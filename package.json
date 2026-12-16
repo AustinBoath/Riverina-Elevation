@@ -1,0 +1,26 @@
+{
+  "name": "riverina-elevation",
+  "version": "0.4.0",
+  "main": "main.cjs",
+  "scripts": {
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.austinboath.riverina",
+    "productName": "Riverina Terrain Viewer",
+    "files": [
+      "index.html",
+      "main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "artifactName": "Riverina-Terrain-Viewer-${version}.${ext}"
+  }
+}
